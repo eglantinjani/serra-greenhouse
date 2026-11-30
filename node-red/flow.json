@@ -1,0 +1,743 @@
+[
+    {
+        "id": "67e0a12e68648e7d",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "fab530011158301e",
+        "type": "mqtt in",
+        "z": "67e0a12e68648e7d",
+        "name": "receive data",
+        "topic": "M5/environment",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "67874c0b1c14ba58",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 120,
+        "wires": [
+            [
+                "7440dc26c6ae65ee",
+                "f4bd063597fdf557"
+            ]
+        ]
+    },
+    {
+        "id": "7440dc26c6ae65ee",
+        "type": "function",
+        "z": "67e0a12e68648e7d",
+        "name": "set label",
+        "func": "const values = String(msg.payload).trim().split(\",\");\nconst nums = values.map(Number);\nconst keys = [\"Temperature\", \"Humidity\", \"Moisture\", \"Class\"];\nmsg.payload = Object.fromEntries(keys.map((k, i) => [k, nums[i]]));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 140,
+        "wires": [
+            [
+                "6f2a30b1a2a4bb4c"
+            ]
+        ]
+    },
+    {
+        "id": "6f2a30b1a2a4bb4c",
+        "type": "csv",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": "",
+        "hdrout": "none",
+        "multi": "one",
+        "ret": "\\r\\n",
+        "temp": "Temperature,Humidity,Moisture,Class",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 370,
+        "y": 260,
+        "wires": [
+            [
+                "c4758c649514eab4"
+            ]
+        ]
+    },
+    {
+        "id": "c4758c649514eab4",
+        "type": "file",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "filename": "/home/pi/ML/data/project.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 600,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f4bd063597fdf557",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 350,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "f1bf9df0add47bd7",
+        "type": "create dataset",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "path": "/home/pi/ML/data/project.csv",
+        "saveFolder": "/home/pi/ML/datasets",
+        "saveName": "project",
+        "input": "0,1,2",
+        "output": "3",
+        "trainingPartition": "",
+        "shuffle": true,
+        "seed": "",
+        "x": 340,
+        "y": 380,
+        "wires": [
+            [
+                "6465752a88614433"
+            ]
+        ]
+    },
+    {
+        "id": "6465752a88614433",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "print",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 610,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "d3c31946a4f1bc01",
+        "type": "inject",
+        "z": "67e0a12e68648e7d",
+        "name": "start",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 380,
+        "wires": [
+            [
+                "f1bf9df0add47bd7"
+            ]
+        ]
+    },
+    {
+        "id": "96eddb2cd8b418ad",
+        "type": "load dataset",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "datasetFolder": "/home/pi/ML/datasets",
+        "datasetName": "project",
+        "partition": "train.csv",
+        "input": true,
+        "output": true,
+        "x": 330,
+        "y": 480,
+        "wires": [
+            [
+                "d95fc83d48f5411f"
+            ],
+            [
+                "b0fbe0e82084b393"
+            ]
+        ]
+    },
+    {
+        "id": "fce4d60db43cc26d",
+        "type": "inject",
+        "z": "67e0a12e68648e7d",
+        "name": "start",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 480,
+        "wires": [
+            [
+                "96eddb2cd8b418ad"
+            ]
+        ]
+    },
+    {
+        "id": "7a8d159cb0fa6122",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "print",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "d95fc83d48f5411f",
+        "type": "decision tree classifier",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "savePath": "/home/pi/ML/models",
+        "saveName": "dtc.b",
+        "maxDepth": "",
+        "criterion": "entropy",
+        "splitter": "best",
+        "x": 560,
+        "y": 480,
+        "wires": [
+            [
+                "7a8d159cb0fa6122"
+            ],
+            [
+                "b0fbe0e82084b393"
+            ]
+        ]
+    },
+    {
+        "id": "b0fbe0e82084b393",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 710,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "fbb38deadb4967ab",
+        "type": "inject",
+        "z": "67e0a12e68648e7d",
+        "name": "inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 580,
+        "wires": [
+            [
+                "6609599a3f2a65b6"
+            ]
+        ]
+    },
+    {
+        "id": "6609599a3f2a65b6",
+        "type": "load dataset",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "datasetFolder": "/home/pi/ML/datasets",
+        "datasetName": "project",
+        "partition": "test.csv",
+        "input": true,
+        "output": false,
+        "x": 330,
+        "y": 580,
+        "wires": [
+            [
+                "2936e54cb6503a4c"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "2936e54cb6503a4c",
+        "type": "predictor",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "modelPath": "/home/pi/ML/models",
+        "modelName": "dtc.b",
+        "x": 520,
+        "y": 580,
+        "wires": [
+            [
+                "d30c9f9f78d81d62"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "d30c9f9f78d81d62",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug : print",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 690,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "ecb6040998b1a685",
+        "type": "mqtt in",
+        "z": "67e0a12e68648e7d",
+        "name": "receive air data",
+        "topic": "airdata",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "67874c0b1c14ba58",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 720,
+        "wires": [
+            [
+                "f1b423dd44783375",
+                "0e2d357a395b6d97"
+            ]
+        ]
+    },
+    {
+        "id": "f1b423dd44783375",
+        "type": "function",
+        "z": "67e0a12e68648e7d",
+        "name": "set air label",
+        "func": "const values = String(msg.payload).trim().split(\",\");\nconst nums = values.map(Number);\nconst keys = [\"temp\", \"hum\"];\nmsg.payload = Object.fromEntries(keys.map((k, i) => [k, nums[i]]));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 720,
+        "wires": [
+            [
+                "79720d5167861845"
+            ]
+        ]
+    },
+    {
+        "id": "c969e909d130012c",
+        "type": "csv",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": "",
+        "hdrout": "none",
+        "multi": "one",
+        "ret": "\\r\\n",
+        "temp": "temp,hum,moist",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 730,
+        "y": 760,
+        "wires": [
+            [
+                "3ffed52f769cf43c"
+            ]
+        ]
+    },
+    {
+        "id": "3ffed52f769cf43c",
+        "type": "file",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "filename": "/home/pi/ML/data/data.csv",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 680,
+        "y": 840,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c145f71f411df2b2",
+        "type": "predictor",
+        "z": "67e0a12e68648e7d",
+        "name": "",
+        "modelPath": "/home/pi/ML/models",
+        "modelName": "dtc.b",
+        "x": 600,
+        "y": 980,
+        "wires": [
+            [
+                "1d57a8fb425c52c3",
+                "733397450192ddbe"
+            ],
+            [
+                "b2e7e7707e570002"
+            ]
+        ]
+    },
+    {
+        "id": "1d57a8fb425c52c3",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug : result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "5e6d97e3a30b2fdf",
+        "type": "mqtt in",
+        "z": "67e0a12e68648e7d",
+        "name": "receive soil data",
+        "topic": "soildata",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "67874c0b1c14ba58",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 800,
+        "wires": [
+            [
+                "7da9537e0b8701c9",
+                "7eed9f60ebd26257"
+            ]
+        ]
+    },
+    {
+        "id": "7da9537e0b8701c9",
+        "type": "function",
+        "z": "67e0a12e68648e7d",
+        "name": "set soil label",
+        "func": "const values = String(msg.payload).trim().split(\",\");\nconst nums = values.map(Number);\nconst keys = [\"moist\"];\nmsg.payload = Object.fromEntries(keys.map((k, i) => [k, nums[i]]));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 800,
+        "wires": [
+            [
+                "79720d5167861845"
+            ]
+        ]
+    },
+    {
+        "id": "79720d5167861845",
+        "type": "function",
+        "z": "67e0a12e68648e7d",
+        "name": "merge data",
+        "func": "let p = context.get(\"data\") || {};\nObject.assign(p, msg.payload);\ncontext.set(\"data\", p);\n\nnode.warn(p);\n\nif (![p.temp, p.hum, p.moist].every(Number.isFinite))\n    return null;\n\nmsg.payload = p;\ncontext.set(\"data\", {});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "context.set(\"data\", {});\n",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 760,
+        "wires": [
+            [
+                "c969e909d130012c",
+                "901f4f9eefec48ef",
+                "a1f0c0de5e7a0001"
+            ]
+        ]
+    },
+    {
+        "id": "0e2d357a395b6d97",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 290,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "7eed9f60ebd26257",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 290,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "901f4f9eefec48ef",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 710,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "733397450192ddbe",
+        "type": "function",
+        "z": "67e0a12e68648e7d",
+        "name": "class to control",
+        "func": "let result = msg.payload;\n\n// number, numeric string or JSON array\nif (typeof result === \"string\") {\n    try {\n        result = JSON.parse(result);\n    } catch (e) {\n        node.error(\"Invalid prediction format\", msg);\n        return null;\n    }\n}\n\n// [2] or [[2]] -> 2\nwhile (Array.isArray(result) && result.length === 1) {\n    result = result[0];\n}\n\nresult = Number(result);\n\nif (!Number.isInteger(result) || result < 0 || result > 3) {\n    node.error(\"Expected one class: 0, 1, 2 or 3\", msg);\n    return null;\n}\n\nmsg.topic = \"greenhouse/control\";\n\nmsg.payload = JSON.stringify({\n    pump_state: result % 2,\n    fan_state: Math.floor(result / 2)\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 1080,
+        "wires": [
+            [
+                "bd79f6fc320588de",
+                "215afb8e7a350f3c"
+            ]
+        ]
+    },
+    {
+        "id": "bd79f6fc320588de",
+        "type": "mqtt out",
+        "z": "67e0a12e68648e7d",
+        "name": "send greenhouse control",
+        "topic": "greenhouse/control",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "67874c0b1c14ba58",
+        "x": 630,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "215afb8e7a350f3c",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 430,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "67874c0b1c14ba58",
+        "type": "mqtt-broker",
+        "name": "Broker Local",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "compatmode": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "sessionExpiry": ""
+    },
+    {
+        "id": "a1f0c0de5e7a0001",
+        "type": "function",
+        "z": "67e0a12e68648e7d",
+        "name": "to features",
+        "func": "const p = msg.payload;\n// predictor wants [[temp, hum, moist]]\nmsg.payload = [[p.temp, p.hum, p.moist]];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 900,
+        "wires": [
+            [
+                "c3a7e1d0b0a70003"
+            ]
+        ]
+    },
+    {
+        "id": "b2e7e7707e570002",
+        "type": "debug",
+        "z": "67e0a12e68648e7d",
+        "name": "debug : error",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "c3a7e1d0b0a70003",
+        "type": "delay",
+        "z": "67e0a12e68648e7d",
+        "name": "max 1 every 3s",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "3",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 400,
+        "y": 940,
+        "wires": [
+            [
+                "c145f71f411df2b2"
+            ]
+        ]
+    }
+]
